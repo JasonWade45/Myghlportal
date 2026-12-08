@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>بوابة GoHighLevel الذكية</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Fallback Built-in CSS for Offline/Local HTML Viewers */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Cairo', 'Inter', 'Segoe UI', Roboto, sans-serif;
+            background-color: #f1f5f9;
+            color: #1e293b;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+        .hidden { display: none !important; }
+        .flex { display: flex; }
+        .flex-col { flex-direction: column; }
+        .flex-1 { flex: 1 1 0%; }
+        .items-center { align-items: center; }
+        .items-start { align-items: flex-start; }
+        .items-end { align-items: flex-end; }
+        .justify-between { justify-content: space-between; }
+        .justify-center { justify-content: center; }
+        .shrink-0 { flex-shrink: 0; }
+        .overflow-hidden { overflow: hidden; }
+        .overflow-y-auto { overflow-y: auto; }
+        .overflow-x-auto { overflow-x: auto; }
+        .relative { position: relative; }
+        .absolute { position: absolute; }
+        .fixed { position: fixed; }
+        .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+        .w-full { width: 100%; }
+        .h-full { height: 100%; }
+        .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .min-w-0 { min-width: 0; }
+        .gap-1 { gap: 4px; }
+        .gap-1\.5 { gap: 6px; }
+        .gap-2 { gap: 8px; }
+        .gap-2\.5 { gap: 10px; }
+        .gap-3 { gap: 12px; }
+        
+        /* Header */
+        header {
+            background: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            z-index: 30;
+        }
+        .brand-icon {
+            width: 40px; height: 40px; border-radius: 14px;
+            background: linear-gradient(135deg, #2563eb, #4f46e5, #6d28d9);
+            color: #fff; display: flex; align-items: center; justify-content: center;
+            font-weight: bold; box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+        }
+        button {
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+            transition: all 0.15s ease;
+        }
+        button:active { transform: scale(0.96); }
+        
+        /* Inputs & Selects */
+        input, select {
+            font-family: inherit;
+            outline: none;
+        }
+        #search-input {
+            width: 100%;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 10px 38px 10px 14px;
+            font-size: 13px;
+        }
+        #search-input:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,0.12); }
+
+        /* Filter Chips */
+        .filter-chip {
+            padding: 6px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        /* Layout Split */
+        #view-list {
+            width: 100%;
+            background: #ffffff;
+            border-left: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        @media (min-width: 768px) {
+            #view-list { width: 390px; }
+            #view-chat { display: flex !important; }
+        }
+
+        /* Chat Area */
+        .chat-bg {
+            background-color: #f8fafc;
+            background-image: radial-gradient(#cbd5e1 0.85px, transparent 0.85px);
+            background-size: 18px 18px;
+        }
+        .chat-bubble-in {
+            background-color: #ffffff;
+            color: #0f172a;
+            border: 1px solid #e2e8f0;
+            border-radius: 18px 18px 4px 18px;
+            padding: 10px 14px;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+            max-width: 82%;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        .chat-bubble-out {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: #ffffff;
+            border-radius: 18px 18px 18px 4px;
+            padding: 10px 14px;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+            max-width: 82%;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* Modal */
+        #settings-modal {
+            position: fixed; inset: 0;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(4px);
+            z-index: 50;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+        @media (min-width: 640px) {
+            #settings-modal { align-items: center; padding: 16px; }
+        }
+        .modal-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 440px;
+            border-radius: 24px 24px 0 0;
+            padding: 24px;
+            max-height: 92vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+        }
+        @media (min-width: 640px) {
+            .modal-card { border-radius: 24px; }
+        }
+        .modal-input {
+            width: 100%;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 12px;
+            font-size: 13px;
+            margin-top: 6px;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="h-screen w-screen overflow-hidden flex flex-col bg-slate-100 text-slate-800 select-none">
+
+    <!-- Toast Notification -->
+    <div id="toast" style="position:fixed; top:20px; left:50%; transform:translateX(-50%); z-index:9999;" class="hidden pointer-events-none">
+        <div style="background:#0f172a; color:#fff; padding:10px 18px; border-radius:16px; box-shadow:0 10px 25px rgba(0,0,0,0.2); display:flex; align-items:center; gap:10px; font-size:13px; font-weight:700;">
+            <span id="toast-icon" style="color:#34d399;">✓</span>
+            <span id="toast-message">تم الحفظ بنجاح</span>
+        </div>
+    </div>
+
+    <!-- Top Global Header -->
+    <header>
+        <div class="flex items-center gap-3">
+            <!-- Mobile Back Button -->
+            <button id="back-btn" onclick="showList()" style="width:38px; height:38px; border-radius:12px; background:#f1f5f9; color:#334155; font-weight:bold;" class="hidden flex items-center justify-center">
+                ➔
+            </button>
+            
+            <!-- Brand Logo & Title -->
+            <div class="brand-icon">⚡</div>
+            <div>
+                <h1 id="header-title" style="font-weight:800; font-size:16px; color:#0f172a;">بوابة GoHighLevel</h1>
+                <div class="flex items-center gap-1.5" style="margin-top:2px;">
+                    <span id="connection-dot" style="width:8px; height:8px; border-radius:50%; background:#f59e0b; display:inline-block;"></span>
+                    <span id="connection-text" style="font-size:11px; color:#64748b; font-weight:700;">وضع التجربة (Demo Mode)</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex items-center gap-2">
+            <button onclick="toggleAutoRefresh()" id="auto-refresh-btn" style="height:38px; padding:0 12px; border-radius:12px; background:#ecfdf5; color:#047857; border:1px solid #a7f3d0; font-size:12px; font-weight:700; display:flex; align-items:center; gap:5px;" title="التحديث التلقائي مفعل">
+                <span>📡</span>
+                <span>مباشر</span>
+            </button>
+            <button onclick="refreshConversations()" style="width:38px; height:38px; border-radius:12px; background:#eff6ff; color:#2563eb; border:1px solid #bfdbfe; font-size:14px; font-weight:bold; display:flex; align-items:center; justify-content:center;" title="تحديث المحادثات">
+                <span id="refresh-icon">🔄</span>
+            </button>
+            <button onclick="toggleSettings()" style="height:38px; padding:0 14px; border-radius:12px; background:#0f172a; color:#ffffff; font-size:12px; font-weight:700; display:flex; align-items:center; gap:6px;" title="إعدادات الربط">
+                <span>⚙️</span>
+                <span>الإعدادات</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex overflow-hidden relative">
+
+        <!-- SIDEBAR: Conversations List -->
+        <aside id="view-list">
+            
+            <!-- Search & Stats Header -->
+            <div style="padding:14px; border-bottom:1px solid #f1f5f9; background:#f8fafc;">
+                <!-- Search Input -->
+                <div class="relative" style="margin-bottom:10px;">
+                    <input type="text" id="search-input" onkeyup="filterChats()" placeholder="ابحث باسم العميل، رقم الهاتف، أو الرسالة...">
+                    <span style="position:absolute; right:12px; top:10px; color:#94a3b8; font-size:14px;">🔍</span>
+                </div>
+
+                <!-- Smart Filter Chips -->
+                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" style="padding-bottom:2px;">
+                    <button onclick="setFilter('all')" id="filter-all" class="filter-chip" style="background:#0f172a; color:#ffffff;">
+                        <span>الكل</span>
+                        <span id="count-all" style="background:rgba(255,255,255,0.2); padding:1px 6px; border-radius:6px; font-size:10px;">0</span>
+                    </button>
+                    <button onclick="setFilter('unreplied')" id="filter-unreplied" class="filter-chip" style="background:#ffffff; color:#475569; border:1px solid #e2e8f0;">
+                        <span style="color:#f59e0b;">↩</span>
+                        <span>لم يتم الرد</span>
+                        <span id="count-unreplied" style="background:#fef3c7; color:#92400e; padding:1px 6px; border-radius:6px; font-size:10px;">0</span>
+                    </button>
+                    <button onclick="setFilter('unread')" id="filter-unread" class="filter-chip" style="background:#ffffff; color:#475569; border:1px solid #e2e8f0;">
+                        <span style="color:#f43f5e;">●</span>
+                        <span>غير مقروء</span>
+                        <span id="count-unread" style="background:#ffe4e6; color:#9f1239; padding:1px 6px; border-radius:6px; font-size:10px;">0</span>
+                    </button>
+                    <button onclick="setFilter('starred')" id="filter-starred" class="filter-chip" style="background:#ffffff; color:#475569; border:1px solid #e2e8f0;">
+                        <span style="color:#eab308;">★</span>
+                        <span>المهمة</span>
+                        <span id="count-starred" style="background:#fef9c3; color:#854d0e; padding:1px 6px; border-radius:6px; font-size:10px;">0</span>
+                    </button>
+                    <button onclick="setFilter('replied')" id="filter-replied" class="filter-chip" style="background:#ffffff; color:#475569; border:1px solid #e2e8f0;">
+                        <span style="color:#10b981;">✓</span>
+                        <span>تم الرد</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Conversations Scroll List -->
+            <div id="chats-container" class="flex-1 overflow-y-auto" style="padding:12px; display:flex; flex-direction:column; gap:8px;">
+                <!-- Populated by JS -->
+            </div>
+        </aside>
+
+        <!-- MAIN CHAT AREA -->
+        <main id="view-chat" class="hidden flex-1 flex-col h-full chat-bg overflow-hidden relative">
+            
+            <!-- Empty State -->
+            <div id="empty-chat-state" class="flex-1 flex flex-col items-center justify-center" style="padding:24px; text-align:center;">
+                <div style="width:72px; height:72px; border-radius:22px; background:#fff; box-shadow:0 10px 25px rgba(0,0,0,0.06); display:flex; align-items:center; justify-content:center; font-size:30px; margin-bottom:16px;">
+                    💬
+                </div>
+                <h2 style="font-size:18px; font-weight:800; color:#1e293b; margin-bottom:6px;">اختر محادثة للبدء</h2>
+                <p style="font-size:12px; color:#64748b; max-width:280px; line-height:1.6;">اضغط على أي عميل من القائمة لعرض الرسائل والرد عليه فوراً أو تلخيص المحادثة بالذكاء الاصطناعي.</p>
+                <button onclick="toggleSettings()" style="margin-top:18px; background:#2563eb; color:#fff; font-size:12px; font-weight:700; padding:10px 20px; border-radius:12px;">
+                    🔑 ضبط مفتاح الربط (API Key)
+                </button>
+            </div>
+
+            <!-- Active Chat Wrapper -->
+            <div id="active-chat-wrapper" class="hidden flex-1 flex flex-col h-full overflow-hidden">
+                
+                <!-- Chat Header & AI Bar -->
+                <div style="background:#ffffff; border-bottom:1px solid #e2e8f0; padding:12px 16px; z-index:10;">
+                    <div class="flex items-center justify-between gap-2" style="margin-bottom:10px;">
+                        <div class="flex items-center gap-3 overflow-hidden">
+                            <div id="chat-avatar" style="width:42px; height:42px; border-radius:14px; background:linear-gradient(135deg,#2563eb,#4338ca); color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; shrink:0; font-size:14px;">
+                                SK
+                            </div>
+                            <div class="truncate">
+                                <div class="flex items-center gap-1.5">
+                                    <h2 id="chat-name" style="font-weight:800; color:#0f172a; font-size:15px;" class="truncate">اسم العميل</h2>
+                                    <button onclick="toggleStarActiveChat()" id="chat-star-btn" style="background:transparent; color:#cbd5e1; font-size:16px; padding:2px;" title="تمييز كمهم">
+                                        ★
+                                    </button>
+                                </div>
+                                <div class="flex items-center gap-2" style="margin-top:2px;">
+                                    <p id="chat-phone" style="font-size:12px; color:#64748b; font-family:monospace;" dir="ltr">+1 000 000 0000</p>
+                                    <button onclick="copyActivePhone()" style="background:transparent; color:#64748b; font-size:12px;" title="نسخ الرقم">📋</button>
+                                    <a id="chat-call-link" href="#" style="color:#059669; font-size:12px; text-decoration:none;" title="اتصال هاتفي">📞</a>
+                                    <span id="chat-channel-badge" style="font-size:10px; padding:2px 6px; border-radius:6px; background:#eff6ff; color:#1d4ed8; font-weight:700;">SMS</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Channel Type Selector & Mark Unread -->
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button onclick="markActiveChatUnread()" style="width:34px; height:34px; border-radius:10px; background:#f1f5f9; color:#475569; border:1px solid #e2e8f0; font-size:13px;" title="تحديد كغير مقروء">
+                                ✉️
+                            </button>
+                            <select id="send-channel-type" style="background:#f1f5f9; border:1px solid #e2e8f0; color:#1e293b; font-size:12px; font-weight:700; border-radius:10px; padding:7px 8px;" dir="ltr">
+                                <option value="SMS">📱 SMS</option>
+                                <option value="Live_Chat">💬 Live Chat</option>
+                                <option value="WhatsApp">🟢 WhatsApp</option>
+                                <option value="Email">✉️ Email</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- AI Power Tools -->
+                    <div class="flex items-center gap-2">
+                        <button onclick="summarizeConversation()" id="btn-summarize" style="flex:1; background:linear-gradient(90deg,#7c3aed,#4f46e5); color:#fff; font-size:12px; font-weight:700; padding:10px 12px; border-radius:12px; display:flex; align-items:center; justify-content:center; gap:6px;">
+                            ✨ تلخيص المحادثة (AI)
+                        </button>
+                        <button onclick="generateSmartReply()" id="btn-smart-reply" style="flex:1; background:#eef2ff; color:#4338ca; border:1px solid #c7d2fe; font-size:12px; font-weight:700; padding:10px 12px; border-radius:12px; display:flex; align-items:center; justify-content:center; gap:6px;">
+                            🤖 اقتراح رد ذكي
+                        </button>
+                    </div>
+
+                    <!-- AI Summary Result Card -->
+                    <div id="ai-summary-box" class="hidden" style="margin-top:10px; background:#f5f3ff; border:1px solid #ddd6fe; border-radius:14px; padding:12px; position:relative;">
+                        <button onclick="document.getElementById('ai-summary-box').classList.add('hidden')" style="position:absolute; top:8px; left:8px; width:22px; height:22px; border-radius:50%; background:#fff; color:#7c3aed; font-size:11px; font-weight:bold;">
+                            ✕
+                        </button>
+                        <div style="color:#4c1d95; font-weight:800; font-size:12px; margin-bottom:4px;">✨ ملخص الذكاء الاصطناعي:</div>
+                        <p id="ai-summary-text" style="font-size:12px; color:#334155; line-height:1.6; white-space:pre-line;"></p>
+                    </div>
+                </div>
+
+                <!-- Messages Feed -->
+                <div id="messages-container" class="flex-1 overflow-y-auto" style="padding:16px; display:flex; flex-direction:column; gap:12px;">
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- Quick Replies Bar -->
+                <div class="flex gap-2 overflow-x-auto no-scrollbar shrink-0" style="background:#ffffff; padding:8px 12px; border-top:1px solid #e2e8f0;">
+                    <button onclick="insertQuickReply('Hi! Thanks for reaching out. How can I help you today?')" style="background:#f1f5f9; border:1px solid #e2e8f0; color:#334155; font-size:11px; padding:6px 12px; border-radius:10px; font-weight:700; white-space:nowrap;">
+                        👋 ترحيب (EN)
+                    </button>
+                    <button onclick="insertQuickReply('أهلاً بك يا فندم، معاك فريق الدعم، إزاي أقدر أساعدك؟')" style="background:#f1f5f9; border:1px solid #e2e8f0; color:#334155; font-size:11px; padding:6px 12px; border-radius:10px; font-weight:700; white-space:nowrap;">
+                        👋 ترحيب (AR)
+                    </button>
+                    <button onclick="insertQuickReply('Are you available for a quick 5-minute call today?')" style="background:#f1f5f9; border:1px solid #e2e8f0; color:#334155; font-size:11px; padding:6px 12px; border-radius:10px; font-weight:700; white-space:nowrap;">
+                        📞 طلب مكالمة
+                    </button>
+                    <button onclick="insertQuickReply('Let me double check that for you and get right back to you!')" style="background:#f1f5f9; border:1px solid #e2e8f0; color:#334155; font-size:11px; padding:6px 12px; border-radius:10px; font-weight:700; white-space:nowrap;">
+                        ⏳ جاري المراجعة
+                    </button>
+                </div>
+
+                <!-- Message Input Form -->
+                <form onsubmit="sendMessage(event)" class="flex items-center gap-2 shrink-0" style="background:#ffffff; padding:12px 16px; border-top:1px solid #e2e8f0;">
+                    <input type="text" id="message-input" placeholder="اكتب رسالتك للعميل هنا..." autocomplete="off" dir="auto"
+                        style="flex:1; background:#f1f5f9; border:1px solid #e2e8f0; border-radius:14px; padding:12px 16px; font-size:14px;">
+                    <button type="submit" id="send-btn" style="width:46px; height:46px; border-radius:14px; background:linear-gradient(135deg,#2563eb,#4f46e5); color:#fff; font-size:16px; display:flex; align-items:center; justify-content:center; shrink:0;">
+                        ➤
+                    </button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <!-- SETTINGS MODAL -->
+    <div id="settings-modal" class="hidden">
+        <div class="modal-card">
+            <div class="flex items-center justify-between" style="border-bottom:1px solid #f1f5f9; padding-bottom:14px; margin-bottom:18px;">
+                <div class="flex items-center gap-2.5">
+                    <span style="width:36px; height:36px; border-radius:10px; background:#eff6ff; color:#2563eb; display:flex; align-items:center; justify-content:center; font-size:16px;">🔑</span>
+                    <h3 style="font-weight:800; font-size:17px; color:#0f172a;">ربط حساب GoHighLevel</h3>
+                </div>
+                <button onclick="toggleSettings()" style="width:32px; height:32px; border-radius:50%; background:#f1f5f9; color:#64748b; font-weight:bold;">
+                    ✕
+                </button>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:16px;">
+                <!-- GHL API Key -->
+                <div>
+                    <label style="display:block; font-size:12px; font-weight:800; color:#334155;">1. Private Integration Token / API Key</label>
+                    <input type="password" id="ghl-api-key" placeholder="pit-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" class="modal-input" dir="ltr">
+                    <p style="font-size:11px; color:#64748b; margin-top:6px;">من داخل GHL: افتح <b>Settings -> Private Integrations</b> وأنشئ Token بصلاحية <code>conversations</code>.</p>
+                </div>
+
+                <!-- GHL Location ID -->
+                <div>
+                    <label style="display:block; font-size:12px; font-weight:800; color:#334155;">2. Location ID (معرّف الحساب الفرعي)</label>
+                    <input type="text" id="ghl-location-id" placeholder="e.g. ve9EPM428h8vShlRW1KT" class="modal-input" dir="ltr">
+                    <p style="font-size:11px; color:#64748b; margin-top:6px;">تلاقيه في <b>Settings -> Business Profile</b> أو في رابط المتصفح بعد كلمة <code>/location/</code>.</p>
+                </div>
+
+                <!-- Auto-Save Card -->
+                <div style="background:#ecfdf5; border:1px solid #a7f3d0; border-radius:16px; padding:14px;">
+                    <div class="flex items-center justify-between gap-2" style="margin-bottom:10px;">
+                        <div>
+                            <p style="font-size:12px; font-weight:800; color:#064e3b;">🛡️ حفظ دائم داخل الملف</p>
+                            <p style="font-size:11px; color:#047857;">حمّل نسخة مدمج جواها مفاتيحك عشان متتمسحش أبداً على الموبايل.</p>
+                        </div>
+                        <button onclick="copyBackupConfig()" style="background:#ffffff; color:#065f46; border:1px solid #6ee7b7; font-size:11px; font-weight:700; padding:6px 10px; border-radius:10px;">
+                            نسخ
+                        </button>
+                    </div>
+                    <button onclick="downloadConfiguredApp()" style="width:100%; background:#059669; color:#ffffff; font-size:12px; font-weight:800; padding:11px; border-radius:12px;">
+                        ⬇️ تحميل التطبيق جاهز بمفاتيحي (حفظ أبدي)
+                    </button>
+                </div>
+
+                <!-- Modal Buttons -->
+                <div class="flex gap-2.5" style="padding-top:4px;">
+                    <button onclick="saveSettings()" style="flex:1; background:linear-gradient(90deg,#2563eb,#4f46e5); color:#fff; font-weight:700; padding:14px; border-radius:14px; font-size:14px;">
+                        حفظ وتشغيل المحادثات
+                    </button>
+                    <button onclick="resetDemo()" style="padding:0 16px; background:#f1f5f9; color:#475569; font-weight:700; border-radius:14px; font-size:12px;">
+                        مسح
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // DEFAULT EMBEDDED KEYS (AUTO-FILLED ON EXPORT)
+        // ==========================================
+        const DEFAULT_EMBEDDED_CONFIG = {
+            ghlApiKey: "",
+            ghlLocationId: "",
+            starredIds: []
+        };
+
+        // ==========================================
+        // STATE & CONFIGURATION
+        // ==========================================
+        let config = {
+            ghlApiKey: localStorage.getItem('ghl_api_key') || DEFAULT_EMBEDDED_CONFIG.ghlApiKey || '',
+            ghlLocationId: localStorage.getItem('ghl_location_id') || DEFAULT_EMBEDDED_CONFIG.ghlLocationId || ''
+        };
+
+        let activeChatId = null;
+        let currentFilter = 'all';
+        let savedStarred = JSON.parse(localStorage.getItem('ghl_starred_ids') || 'null');
+        let starredIds = new Set(savedStarred !== null ? savedStarred : DEFAULT_EMBEDDED_CONFIG.starredIds);
+        let autoRefreshInterval = null;
+        let isAutoRefreshOn = true;
+        let knownMessageIds = new Set();
+
+        // Demo Conversations
+        let conversations = [
+            {
+                id: 'conv_1',
+                contactId: 'cont_101',
+                name: 'Swapan Kumar',
+                phone: '+1 678-836-5900',
+                lastMessage: 'Hey, is 1994 Dodson Dr SW still available? What is the asking price?',
+                time: 'منذ 5 د',
+                unread: true,
+                needsReply: true,
+                channel: 'SMS',
+                messages: [
+                    { id: 'm1', sender: 'contact', text: 'Hi there, I saw your listing on Elevate.', time: '05:30 PM' },
+                    { id: 'm2', sender: 'user', text: 'Hello Swapan! Welcome, which property are you looking at?', time: '05:32 PM' },
+                    { id: 'm3', sender: 'contact', text: 'Hey, is 1994 Dodson Dr SW still available? What is the asking price?', time: '05:35 PM' }
+                ]
+            },
+            {
+                id: 'conv_2',
+                contactId: 'cont_102',
+                name: 'Phill Wagner',
+                phone: '+1 678-300-9779',
+                lastMessage: 'Can you send me pictures for 1955 Spink St NW?',
+                time: 'منذ 22 د',
+                unread: false,
+                needsReply: true,
+                channel: 'Live_Chat',
+                messages: [
+                    { id: 'm4', sender: 'contact', text: 'Can you send me pictures and price for 1955 Spink St NW?', time: '05:18 PM' }
+                ]
+            },
+            {
+                id: 'conv_3',
+                contactId: 'cont_103',
+                name: 'أحمد محمود',
+                phone: '+20 100 555 8899',
+                lastMessage: 'تمام يا فندم، مستني تفاصيل المعاينة النهاردة.',
+                time: 'منذ ساعة',
+                unread: false,
+                needsReply: false,
+                channel: 'WhatsApp',
+                messages: [
+                    { id: 'm5', sender: 'contact', text: 'السلام عليكم، كنت حابب أستفسر عن التفاصيل والأسعار.', time: '04:10 PM' },
+                    { id: 'm6', sender: 'contact', text: 'تمام يا فندم، مستني تفاصيل المعاينة النهاردة.', time: '04:15 PM' },
+                    { id: 'm7', sender: 'user', text: 'تحت أمرك يا أستاذ أحمد، تم تأكيد الموعد.', time: '04:20 PM' }
+                ]
+            }
+        ];
+
+        // ==========================================
+        // INITIALIZATION & AUTO-REFRESH
+        // ==========================================
+        window.onload = function() {
+            loadConfigInputs();
+            updateConnectionStatus();
+            if (config.ghlApiKey) {
+                fetchGHLConversations();
+            } else {
+                renderChatsList();
+            }
+            startAutoRefresh();
+        };
+
+        function startAutoRefresh() {
+            if (autoRefreshInterval) clearInterval(autoRefreshInterval);
+            autoRefreshInterval = setInterval(() => {
+                if (isAutoRefreshOn && config.ghlApiKey) {
+                    fetchGHLConversations(true);
+                    if (activeChatId) {
+                        fetchGHLMessages(activeChatId, true);
+                    }
+                }
+            }, 10000);
+        }
+
+        function toggleAutoRefresh() {
+            isAutoRefreshOn = !isAutoRefreshOn;
+            const btn = document.getElementById('auto-refresh-btn');
+            if (isAutoRefreshOn) {
+                btn.style.background = '#ecfdf5';
+                btn.style.color = '#047857';
+                btn.style.borderColor = '#a7f3d0';
+                showToast('تم تفعيل التحديث المباشر (كل 10 ثواني)', 'success');
+            } else {
+                btn.style.background = '#f1f5f9';
+                btn.style.color = '#94a3b8';
+                btn.style.borderColor = '#e2e8f0';
+                showToast('تم إيقاف التحديث المباشر مؤقتاً', 'error');
+            }
+        }
+
+        function playNotificationSound() {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(880, ctx.currentTime);
+                gain.gain.setValueAtTime(0.08, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.00001, ctx.currentTime + 0.3);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.3);
+            } catch (e) {}
+        }
+
+        function loadConfigInputs() {
+            document.getElementById('ghl-api-key').value = config.ghlApiKey;
+            document.getElementById('ghl-location-id').value = config.ghlLocationId;
+        }
+
+        function updateConnectionStatus() {
+            const dot = document.getElementById('connection-dot');
+            const text = document.getElementById('connection-text');
+            if (config.ghlApiKey) {
+                dot.style.background = '#10b981';
+                text.innerText = 'متصل لايف بـ GoHighLevel';
+                text.style.color = '#059669';
+            } else {
+                dot.style.background = '#f59e0b';
+                text.innerText = 'وضع التجربة (Demo Mode)';
+                text.style.color = '#64748b';
+            }
+        }
+
+        // ==========================================
+        // GOHIGHLEVEL API INTEGRATION
+        // ==========================================
+        async function fetchGHLConversations(silent = false) {
+            try {
+                const isV2 = config.ghlApiKey.startsWith('pit-') || config.ghlLocationId.length > 0;
+                const url = isV2 
+                    ? `https://services.leadconnectorhq.com/conversations/search?locationId=${config.ghlLocationId}&limit=30`
+                    : `https://rest.gohighlevel.com/v1/conversations/?limit=30`;
+
+                const headers = {
+                    'Authorization': `Bearer ${config.ghlApiKey}`,
+                    'Content-Type': 'application/json'
+                };
+                if (isV2) headers['Version'] = '2021-04-15';
+
+                const response = await fetch(url, { method: 'GET', headers });
+                if (!response.ok) throw new Error('فشل الاتصال بـ GHL API');
+                
+                const data = await response.json();
+                const rawConvs = data.conversations || [];
+
+                if (rawConvs.length > 0) {
+                    let hasNewUnread = false;
+                    conversations = rawConvs.map(c => {
+                        const isUnread = (c.unreadCount || 0) > 0;
+                        const isInbound = c.lastMessageDirection === 'inbound' || isUnread;
+                        const msgKey = c.id + '_' + (c.lastMessageBody || '');
+                        if (isUnread && !knownMessageIds.has(msgKey)) {
+                            hasNewUnread = true;
+                            knownMessageIds.add(msgKey);
+                        }
+                        const existing = conversations.find(ex => ex.id === c.id);
+                        return {
+                            id: c.id,
+                            contactId: c.contactId,
+                            name: c.contactName || c.fullName || c.phone || 'عميل جديد',
+                            phone: c.phone || c.email || '',
+                            lastMessage: c.lastMessageBody || 'رسالة جديدة',
+                            time: c.lastMessageDate ? new Date(c.lastMessageDate).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) : 'الآن',
+                            unread: isUnread,
+                            needsReply: isInbound,
+                            channel: c.type || 'SMS',
+                            messages: existing ? existing.messages : []
+                        };
+                    });
+
+                    if (hasNewUnread && silent) {
+                        playNotificationSound();
+                        showToast('🔔 رسالة جديدة وصلت!', 'success');
+                    } else if (!silent) {
+                        showToast('تم تحديث المحادثات بنجاح', 'success');
+                    }
+                }
+            } catch (error) {
+                console.warn('GHL Fetch Error:', error);
+                if (!silent) showToast('تعذر الاتصال، تأكد من API Key و Location ID', 'error');
+            } finally {
+                renderChatsList();
+            }
+        }
+
+        async function fetchGHLMessages(conversationId, silent = false) {
+            if (!config.ghlApiKey) return;
+            try {
+                const isV2 = config.ghlApiKey.startsWith('pit-') || config.ghlLocationId.length > 0;
+                const url = isV2
+                    ? `https://services.leadconnectorhq.com/conversations/${conversationId}/messages`
+                    : `https://rest.gohighlevel.com/v1/conversations/${conversationId}/messages`;
+
+                const headers = { 'Authorization': `Bearer ${config.ghlApiKey}` };
+                if (isV2) headers['Version'] = '2021-04-15';
+
+                const res = await fetch(url, { headers });
+                if (res.ok) {
+                    const data = await res.json();
+                    const msgs = (data.messages?.messages || data.messages || []).reverse();
+                    const chat = conversations.find(c => c.id === conversationId);
+                    if (chat && msgs.length > 0) {
+                        const prevLen = chat.messages.length;
+                        chat.messages = msgs.map(m => ({
+                            id: m.id,
+                            sender: m.direction === 'outbound' ? 'user' : 'contact',
+                            text: m.body || m.text || '[مرفق]',
+                            time: m.dateAdded ? new Date(m.dateAdded).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : ''
+                        }));
+                        const lastMsg = chat.messages[chat.messages.length - 1];
+                        if (lastMsg) {
+                            chat.needsReply = lastMsg.sender === 'contact';
+                        }
+                        if (chat.messages.length !== prevLen || !silent) {
+                            renderMessages(chat);
+                            renderChatsList();
+                        }
+                    }
+                }
+            } catch (err) {
+                if (!silent) console.error('Error loading messages:', err);
+            }
+        }
+
+        // ==========================================
+        // GEMINI AI: SUMMARIZE & SMART REPLY
+        // ==========================================
+        async function callGeminiAPI(promptText) {
+            const apiKey = ""; 
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+            const payload = { contents: [{ parts: [{ text: promptText }] }] };
+
+            for (let attempt = 0; attempt < 3; attempt++) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!response.ok) throw new Error('API Error');
+                    const result = await response.json();
+                    return result.candidates?.[0]?.content?.parts?.[0]?.text || '';
+                } catch (e) {
+                    if (attempt === 2) throw e;
+                    await new Promise(r => setTimeout(r, Math.pow(2, attempt) * 1000));
+                }
+            }
+        }
+
+        async function summarizeConversation() {
+            const chat = conversations.find(c => c.id === activeChatId);
+            if (!chat || chat.messages.length === 0) {
+                showToast('لا توجد رسائل كافية للتلخيص', 'error');
+                return;
+            }
+
+            const btn = document.getElementById('btn-summarize');
+            const summaryBox = document.getElementById('ai-summary-box');
+            const summaryText = document.getElementById('ai-summary-text');
+
+            btn.disabled = true;
+            btn.innerHTML = '⏳ جاري التلخيص...';
+
+            const transcript = chat.messages.map(m => `${m.sender === 'user' ? 'Agent' : 'Client'}: ${m.text}`).join('\n');
+            const prompt = `لخص هذه المحادثة مع العميل (${chat.name}) باللغة العربية البسيطة في 3 نقاط سريعة:
+1. العميل بيسأل عن إيه؟
+2. إيه اللي اتقال لحد دلوقتي؟
+3. الخطوة الجاية المقترحة.
+
+المحادثة:
+${transcript}`;
+
+            try {
+                const reply = await callGeminiAPI(prompt);
+                summaryText.innerText = reply.trim();
+                summaryBox.classList.remove('hidden');
+            } catch (err) {
+                showToast('تعذر التلخيص حالياً', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '✨ تلخيص المحادثة (AI)';
+            }
+        }
+
+        async function generateSmartReply() {
+            const chat = conversations.find(c => c.id === activeChatId);
+            if (!chat || chat.messages.length === 0) return;
+
+            const btn = document.getElementById('btn-smart-reply');
+            const input = document.getElementById('message-input');
+
+            btn.disabled = true;
+            btn.innerHTML = '⏳ جاري الكتابة...';
+
+            const transcript = chat.messages.slice(-6).map(m => `${m.sender === 'user' ? 'Agent' : 'Client'}: ${m.text}`).join('\n');
+            const prompt = `You are a helpful, professional sales/support representative replying inside GoHighLevel chat.
+Read the conversation below and write a concise, friendly, ready-to-send reply to the client's last message. Match the exact language the client used (English or Arabic). Return ONLY the reply text without quotes or intro.
+
+Conversation:
+${transcript}`;
+
+            try {
+                const reply = await callGeminiAPI(prompt);
+                input.value = reply.trim().replace(/^["']|["']$/g, '');
+                input.focus();
+            } catch (err) {
+                showToast('تعذر توليد الرد حالياً', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '🤖 اقتراح رد ذكي';
+            }
+        }
+
+        // ==========================================
+        // UI RENDERING, FILTERS & NAVIGATION
+        // ==========================================
+        function setFilter(filterName) {
+            currentFilter = filterName;
+            const filters = ['all', 'unreplied', 'unread', 'starred', 'replied'];
+            filters.forEach(f => {
+                const btn = document.getElementById(`filter-${f}`);
+                if (!btn) return;
+                if (f === filterName) {
+                    btn.style.background = '#0f172a';
+                    btn.style.color = '#ffffff';
+                    btn.style.border = 'none';
+                } else {
+                    btn.style.background = '#ffffff';
+                    btn.style.color = '#475569';
+                    btn.style.border = '1px solid #e2e8f0';
+                }
+            });
+            renderChatsList();
+        }
+
+        function renderChatsList() {
+            const container = document.getElementById('chats-container');
+            const searchTerm = document.getElementById('search-input').value.toLowerCase();
+            
+            // Update Filter Counters
+            document.getElementById('count-all').innerText = conversations.length;
+            document.getElementById('count-unreplied').innerText = conversations.filter(c => c.needsReply).length;
+            document.getElementById('count-unread').innerText = conversations.filter(c => c.unread).length;
+            document.getElementById('count-starred').innerText = conversations.filter(c => starredIds.has(c.id)).length;
+
+            // Apply Search + Active Filter
+            const filtered = conversations.filter(c => {
+                const matchesSearch = c.name.toLowerCase().includes(searchTerm) || 
+                                      c.phone.toLowerCase().includes(searchTerm) ||
+                                      c.lastMessage.toLowerCase().includes(searchTerm);
+                if (!matchesSearch) return false;
+
+                if (currentFilter === 'unreplied') return c.needsReply;
+                if (currentFilter === 'unread') return c.unread;
+                if (currentFilter === 'starred') return starredIds.has(c.id);
+                if (currentFilter === 'replied') return !c.needsReply;
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align:center; padding:40px 16px;">
+                        <div style="font-size:28px; margin-bottom:8px;">🔍</div>
+                        <p style="color:#64748b; font-size:13px; font-weight:700;">لا توجد محادثات في هذا الفلتر حالياً</p>
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(chat => {
+                const isSelected = chat.id === activeChatId;
+                const isStarred = starredIds.has(chat.id);
+                const cardBg = isSelected ? '#eff6ff' : chat.unread ? '#ffffff' : chat.needsReply ? '#fffbeb' : '#ffffff';
+                const cardBorder = isSelected ? '#60a5fa' : chat.unread ? '#fecdd3' : chat.needsReply ? '#fde68a' : '#e2e8f0';
+
+                return `
+                <div onclick="openChat('${chat.id}')" style="padding:14px; border-radius:16px; background:${cardBg}; border:1px solid ${cardBorder}; cursor:pointer; display:flex; align-items:center; gap:12px;">
+                    <div class="relative shrink-0">
+                        <div style="width:46px; height:46px; border-radius:14px; background:linear-gradient(135deg,#2563eb,#4338ca); color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; font-size:14px;">
+                            ${chat.name.substring(0, 2).toUpperCase()}
+                        </div>
+                        ${chat.unread ? '<span style="position:absolute; top:-3px; right:-3px; width:12px; height:12px; background:#f43f5e; border:2px solid #fff; border-radius:50%;"></span>' : ''}
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between gap-1" style="margin-bottom:4px;">
+                            <div class="flex items-center gap-1 min-w-0">
+                                <h3 style="font-weight:800; color:#0f172a; font-size:14px;" class="truncate">${chat.name}</h3>
+                                ${isStarred ? '<span style="color:#eab308; font-size:12px;">★</span>' : ''}
+                            </div>
+                            <span style="font-size:11px; font-weight:600; color:${chat.unread ? '#e11d48' : '#94a3b8'};" class="shrink-0">${chat.time}</span>
+                        </div>
+                        <p style="font-size:12px; color:${chat.unread ? '#0f172a' : '#64748b'}; font-weight:${chat.unread ? '700' : '400'}; margin-bottom:6px;" class="truncate" dir="auto">${chat.lastMessage}</p>
+                        <div class="flex items-center justify-between gap-1">
+                            <span style="font-size:11px; color:#94a3b8; font-family:monospace;" class="truncate" dir="ltr">${chat.phone}</span>
+                            <div class="flex items-center gap-1 shrink-0">
+                                ${chat.needsReply 
+                                    ? '<span style="font-size:10px; color:#92400e; font-weight:700; background:#fef3c7; border:1px solid #fde68a; padding:2px 6px; border-radius:6px;">↩ في انتظار ردك</span>' 
+                                    : '<span style="font-size:10px; color:#047857; font-weight:700; background:#ecfdf5; border:1px solid #a7f3d0; padding:2px 6px; border-radius:6px;">✓ تم الرد</span>'
+                                }
+                                <span style="font-size:10px; color:#1d4ed8; font-weight:700; background:#eff6ff; border:1px solid #bfdbfe; padding:2px 6px; border-radius:6px;">
+                                    ${chat.channel}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `}).join('');
+        }
+
+        function filterChats() {
+            renderChatsList();
+        }
+
+        function openChat(chatId) {
+            activeChatId = chatId;
+            const chat = conversations.find(c => c.id === chatId);
+            if (!chat) return;
+
+            chat.unread = false;
+
+            // Responsive View Switching
+            if (window.innerWidth < 768) {
+                document.getElementById('view-list').classList.add('hidden');
+            }
+            document.getElementById('view-chat').classList.remove('hidden');
+            document.getElementById('view-chat').classList.add('flex');
+            document.getElementById('back-btn').classList.remove('hidden');
+
+            // Toggle Empty State vs Active Chat Wrapper
+            document.getElementById('empty-chat-state').classList.add('hidden');
+            document.getElementById('active-chat-wrapper').classList.remove('hidden');
+            document.getElementById('ai-summary-box').classList.add('hidden');
+            document.getElementById('header-title').innerText = chat.name;
+
+            document.getElementById('chat-avatar').innerText = chat.name.substring(0, 2).toUpperCase();
+            document.getElementById('chat-name').innerText = chat.name;
+            document.getElementById('chat-phone').innerText = chat.phone;
+            document.getElementById('chat-call-link').href = `tel:${chat.phone.replace(/\s+/g, '')}`;
+            document.getElementById('chat-channel-badge').innerText = chat.channel || 'Chat';
+
+            updateStarButtonUI();
+
+            // Auto-select matching channel
+            const channelSelect = document.getElementById('send-channel-type');
+            if (chat.channel && chat.channel.includes('SMS')) channelSelect.value = 'SMS';
+            else if (chat.channel && chat.channel.includes('WhatsApp')) channelSelect.value = 'WhatsApp';
+            else if (chat.channel && chat.channel.includes('Email')) channelSelect.value = 'Email';
+            else channelSelect.value = 'Live_Chat';
+
+            renderChatsList();
+            renderMessages(chat);
+            if (config.ghlApiKey) {
+                fetchGHLMessages(chat.id);
+            }
+        }
+
+        function updateStarButtonUI() {
+            const btn = document.getElementById('chat-star-btn');
+            if (!btn || !activeChatId) return;
+            btn.style.color = starredIds.has(activeChatId) ? '#eab308' : '#cbd5e1';
+        }
+
+        function toggleStarActiveChat() {
+            if (!activeChatId) return;
+            if (starredIds.has(activeChatId)) {
+                starredIds.delete(activeChatId);
+                showToast('تمت الإزالة من المهمة', 'success');
+            } else {
+                starredIds.add(activeChatId);
+                showToast('⭐ تم تمييز العميل كمهم', 'success');
+            }
+            localStorage.setItem('ghl_starred_ids', JSON.stringify([...starredIds]));
+            updateStarButtonUI();
+            renderChatsList();
+        }
+
+        function copyActivePhone() {
+            const chat = conversations.find(c => c.id === activeChatId);
+            if (!chat) return;
+            const tempInput = document.createElement("textarea");
+            tempInput.value = chat.phone;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+            showToast('تم نسخ رقم الهاتف', 'success');
+        }
+
+        function markActiveChatUnread() {
+            const chat = conversations.find(c => c.id === activeChatId);
+            if (!chat) return;
+            chat.unread = true;
+            showToast('تم تحديد المحادثة كغير مقروءة', 'success');
+            renderChatsList();
+        }
+
+        function showList() {
+            activeChatId = null;
+            document.getElementById('view-chat').classList.add('hidden');
+            document.getElementById('view-chat').classList.remove('flex');
+            document.getElementById('view-list').classList.remove('hidden');
+            document.getElementById('back-btn').classList.add('hidden');
+            document.getElementById('header-title').innerText = 'بوابة GoHighLevel';
+            renderChatsList();
+        }
+
+        function renderMessages(chat) {
+            const container = document.getElementById('messages-container');
+            if (!chat.messages || chat.messages.length === 0) {
+                container.innerHTML = `<div style="text-align:center; padding:40px; color:#94a3b8; font-size:12px; font-weight:700;">جاري تحميل الرسائل...</div>`;
+                return;
+            }
+            container.innerHTML = chat.messages.map(m => {
+                const isMe = m.sender === 'user';
+                return `
+                    <div class="flex flex-col ${isMe ? 'items-end' : 'items-start'}">
+                        <div dir="auto" class="${isMe ? 'chat-bubble-out' : 'chat-bubble-in'}">
+                            ${m.text}
+                        </div>
+                        <span style="font-size:10px; color:#94a3b8; font-weight:600; margin-top:4px; padding:0 6px;">${m.time}</span>
+                    </div>
+                `;
+            }).join('');
+            container.scrollTop = container.scrollHeight;
+        }
+
+        // ==========================================
+        // SENDING MESSAGES (GHL INTERNAL CHAT)
+        // ==========================================
+        function insertQuickReply(text) {
+            const input = document.getElementById('message-input');
+            input.value = text;
+            input.focus();
+        }
+
+        async function sendMessage(e) {
+            e.preventDefault();
+            const input = document.getElementById('message-input');
+            const text = input.value.trim();
+            if (!text || !activeChatId) return;
+
+            const chat = conversations.find(c => c.id === activeChatId);
+            const selectedType = document.getElementById('send-channel-type').value;
+            const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+            // Optimistic UI Update
+            chat.messages.push({
+                id: 'temp_' + Date.now(),
+                sender: 'user',
+                text: text,
+                time: nowTime
+            });
+            chat.lastMessage = text;
+            chat.time = 'الآن';
+            chat.needsReply = false;
+            chat.unread = false;
+            input.value = '';
+            renderMessages(chat);
+            renderChatsList();
+
+            if (config.ghlApiKey) {
+                try {
+                    const isV2 = config.ghlApiKey.startsWith('pit-') || config.ghlLocationId.length > 0;
+                    const url = isV2
+                        ? `https://services.leadconnectorhq.com/conversations/messages`
+                        : `https://rest.gohighlevel.com/v1/conversations/messages`;
+
+                    const headers = {
+                        'Authorization': `Bearer ${config.ghlApiKey}`,
+                        'Content-Type': 'application/json'
+                    };
+                    if (isV2) headers['Version'] = '2021-04-15';
+
+                    const payload = {
+                        type: selectedType,
+                        contactId: chat.contactId,
+                        message: text
+                    };
+
+                    const res = await fetch(url, {
+                        method: 'POST',
+                        headers,
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!res.ok) throw new Error('فشل إرسال الرسالة لـ GHL');
+                    showToast('تم إرسال الرسالة بنجاح', 'success');
+                } catch (err) {
+                    console.error(err);
+                    showToast('تعذر الإرسال، جرب تغيير نوع القناة (SMS / Live Chat)', 'error');
+                }
+            }
+        }
+
+        function refreshConversations() {
+            if (config.ghlApiKey) {
+                fetchGHLConversations();
+                if (activeChatId) fetchGHLMessages(activeChatId);
+            } else {
+                showToast('تم التحديث (وضع التجربة)', 'success');
+            }
+        }
+
+        // ==========================================
+        // SETTINGS & UTILITIES
+        // ==========================================
+        function toggleSettings() {
+            const modal = document.getElementById('settings-modal');
+            modal.classList.toggle('hidden');
+        }
+
+        function saveSettings() {
+            config.ghlApiKey = document.getElementById('ghl-api-key').value.trim();
+            config.ghlLocationId = document.getElementById('ghl-location-id').value.trim();
+
+            localStorage.setItem('ghl_api_key', config.ghlApiKey);
+            localStorage.setItem('ghl_location_id', config.ghlLocationId);
+
+            updateConnectionStatus();
+            toggleSettings();
+            showToast('تم حفظ البيانات وتشغيل الربط!', 'success');
+
+            if (config.ghlApiKey) {
+                fetchGHLConversations();
+            }
+        }
+
+        function resetDemo() {
+            localStorage.removeItem('ghl_api_key');
+            localStorage.removeItem('ghl_location_id');
+            localStorage.removeItem('ghl_starred_ids');
+            config = { ghlApiKey: '', ghlLocationId: '' };
+            starredIds = new Set();
+            loadConfigInputs();
+            updateConnectionStatus();
+            toggleSettings();
+            showToast('تم مسح البيانات والرجوع لوضع التجربة', 'success');
+        }
+
+        function downloadConfiguredApp() {
+            const currentKey = document.getElementById('ghl-api-key').value.trim();
+            const currentLoc = document.getElementById('ghl-location-id').value.trim();
+
+            if (!currentKey) {
+                showToast('اكتب الـ API Key الأول قبل التحميل!', 'error');
+                return;
+            }
+
+            config.ghlApiKey = currentKey;
+            config.ghlLocationId = currentLoc;
+            localStorage.setItem('ghl_api_key', currentKey);
+            localStorage.setItem('ghl_location_id', currentLoc);
+
+            let fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            const embeddedObj = JSON.stringify({
+                ghlApiKey: currentKey,
+                ghlLocationId: currentLoc,
+                starredIds: [...starredIds]
+            }, null, 12);
+
+            fullHtml = fullHtml.replace(
+                /const DEFAULT_EMBEDDED_CONFIG = \{[\s\S]*?\};/,
+                `const DEFAULT_EMBEDDED_CONFIG = ${embeddedObj};`
+            );
+
+            const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = 'My_GHL_Portal.html';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            updateConnectionStatus();
+            showToast('✅ تم تحميل ملف My_GHL_Portal.html بمفاتيحك جواه!', 'success');
+        }
+
+        function copyBackupConfig() {
+            const backupText = `GHL Token: ${config.ghlApiKey}\nLocation ID: ${config.ghlLocationId}`;
+            const tempInput = document.createElement("textarea");
+            tempInput.value = backupText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+            showToast('تم نسخ البيانات في الحافظة!', 'success');
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toast-icon');
+            const msg = document.getElementById('toast-message');
+
+            msg.innerText = message;
+            if (type === 'error') {
+                icon.innerText = '⚠️';
+                icon.style.color = '#fb7185';
+            } else {
+                icon.innerText = '✓';
+                icon.style.color = '#34d399';
+            }
+
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
